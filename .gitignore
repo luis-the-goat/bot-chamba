@@ -1,0 +1,24 @@
+# Secretos (token de Telegram)
+.env
+.env.*
+!.env.example
+
+# Configuración personal (se parte de config.example.toml)
+config.toml
+
+# Datos locales: ofertas vistas y logs de cada corrida
+data/
+*.db
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Sistema / editores
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

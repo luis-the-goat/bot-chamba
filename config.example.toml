@@ -1,0 +1,58 @@
+# =============================================================
+#  Configuración de ejemplo. Cópiala como config.toml y edítala.
+#  Las reglas de "excluir" son expresiones regulares (regex),
+#  no distinguen mayúsculas/minúsculas.
+# =============================================================
+
+[general]
+# Ciudad para avisos presenciales ("" = solo remotos en Computrabajo)
+ciudad = ""
+# Categorías a incluir: "tech", "no_tech"
+categorias = ["tech"]
+# Solo ofertas publicadas en las últimas N horas (LinkedIn / GetOnBoard)
+horas = 48
+# Máximo de ofertas por categoría en un mensaje
+max_por_categoria = 15
+# Máximo de avisos a los que se entra para leer requisitos
+max_detalles = 20
+# Segundos de espera entre peticiones (para no saturar las páginas)
+pausa = 1.5
+
+[[linkedin]]
+categoria = "tech"
+ubicacion = "Perú"
+geo_id = "102927786"
+remoto = true
+keywords = ["python", "backend"]
+
+[getonboard]
+keywords = ["python", "backend"]
+# 1 = sin experiencia, 2 = junior, 3 = semi senior, 4 = senior
+seniority_maxima = 2
+paises = ["Peru", "Perú"]
+
+[convocatorias]
+# URLs de listados de convocatoriasdetrabajo.com
+urls = []
+
+[computrabajo]
+# Avisos publicados en los últimos N días (1, 2, 3 o 7)
+dias = 2
+# Páginas del listado general de la ciudad
+paginas_ciudad = 1
+keywords_no_tech = []
+keywords_tech = ["python", "backend"]
+
+[filtros]
+# Se descarta si el título o la empresa contiene algo de esto
+excluir_titulo = ["gerente", "director"]
+excluir_titulo_tech = ["senior", "\\bsr\\.?\\b", "lead", "l[ií]der", "architect", "arquitect"]
+# El título tech DEBE contener alguno de estos
+incluir_titulo_tech = [
+  "desarroll", "developer", "programad", "software", "engineer",
+  "backend", "back-end", "full ?stack", "python", "django", "fastapi",
+]
+ubicacion_no_tech = []
+excluir_lugares = []
+# Se descarta si los requisitos contienen esto
+excluir_requisitos = ["\\b([5-9]|1\\d)\\+? (años|years)"]
